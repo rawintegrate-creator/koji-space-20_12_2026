@@ -1,0 +1,64 @@
+/* KOJI SPACE BACK OFFICE — unified clean enterprise design system.
+   Scoped to .cc-root so customer-facing pages remain unchanged. */
+.cc-root {
+  --koji-ui-bg:#f5f7fa;--koji-ui-surface:#fff;--koji-ui-border:#e6eaf0;
+  --koji-ui-text:#172033;--koji-ui-muted:#667085;--koji-ui-primary:#244b38;
+  --koji-ui-primary-soft:#edf4ef;--koji-ui-accent:#d97736;
+  --cc-cream:#f5f7fa;--cc-card:#fff;--cc-line:#e6eaf0;--cc-line-soft:#eef1f5;
+  --cc-text:#172033;--cc-muted:#667085;--cc-muted-soft:#98a2b3;
+  --cc-radius:12px;--cc-shadow:0 1px 2px rgba(16,24,40,.035),0 4px 14px rgba(16,24,40,.025);
+  background:var(--koji-ui-bg)!important;color:var(--koji-ui-text)!important;
+  font-family:Inter,"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;letter-spacing:-.012em;line-height:1.45;-webkit-font-smoothing:antialiased;
+}
+.cc-root *{box-sizing:border-box}
+.cc-root :is(h1,h2,h3,h4){color:var(--koji-ui-text);letter-spacing:-.035em}
+.cc-root :is(button,input,select,textarea){font:inherit}
+.cc-root :is(button,a,[role=button],input,select,textarea):focus-visible{outline:3px solid rgba(66,105,157,.28);outline-offset:2px}
+.cc-root :is(input,select,textarea){color:var(--koji-ui-text);background:#fff;border-color:#d8dee8;border-radius:9px;min-height:38px;box-shadow:none}
+.cc-root :is(input,select,textarea)::placeholder{color:#a0a9b7}
+.cc-root :is(input,select,textarea):focus{outline:0;border-color:#89a6cf;box-shadow:0 0 0 3px rgba(66,105,157,.11)}
+.cc-root :is(textarea){min-height:84px}
+.cc-root table{border-collapse:separate;border-spacing:0;width:100%}
+.cc-root th{color:#687386;background:#f8f9fb;font-size:10px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap}
+.cc-root td,.cc-root th{border-color:#edf0f4}
+.cc-root .bg-white{background-color:#fff}
+.cc-root .bg-neutral-50{background-color:#f8fafc}
+.cc-root .bg-neutral-100{background-color:#f1f4f8}
+.cc-root .text-\\[\\#14261C\\]{color:var(--koji-ui-text)}
+.cc-root .text-neutral-900{color:#202b3c}
+.cc-root .text-neutral-800{color:#344054}
+.cc-root .text-neutral-700{color:#475467}
+.cc-root .text-neutral-600{color:#667085}
+.cc-root .text-neutral-500{color:#7b8798}
+.cc-root .border-neutral-100,.cc-root .border-neutral-200{border-color:var(--koji-ui-border)}
+.cc-root .border-neutral-300{border-color:#d8dee8}
+.cc-root .rounded-lg{border-radius:9px}
+.cc-root .rounded-xl{border-radius:12px}
+.cc-root .rounded-2xl{border-radius:15px}
+.cc-root .shadow-sm{box-shadow:var(--cc-shadow)}
+.cc-root>aside[aria-label="Navigasi Back Office"]{background:#183629!important;color:#f5f7f5!important;border-color:rgba(255,255,255,.09)!important;box-shadow:8px 0 28px rgba(17,35,26,.07)}
+.cc-root>aside[aria-label="Navigasi Back Office"] :is(button,a){border-radius:9px}
+.cc-root .cc-topbar{background:rgba(255,255,255,.96);border-color:var(--koji-ui-border);box-shadow:0 1px 2px rgba(16,24,40,.025);backdrop-filter:blur(16px)}
+.cc-root :is(.cc-panel,.cc-kpi,.cc-drawer,.cc-popover){background:#fff;border:1px solid var(--koji-ui-border);border-radius:var(--cc-radius);box-shadow:var(--cc-shadow)}
+.cc-root :is(.cc-panel-head,.cc-drawer-head){border-color:#edf0f4}
+.cc-root .cc-panel-title{font-weight:720;color:var(--koji-ui-text)}
+.cc-root :is(.cc-panel-sub,.cc-kpi-hint){color:var(--koji-ui-muted)}
+.cc-root .cc-kpi{min-height:84px;padding:14px}
+.cc-root .cc-kpi-icon{background:var(--koji-ui-primary-soft);color:var(--koji-ui-primary);border-radius:10px}
+.cc-root .cc-kpi-value{color:var(--koji-ui-text);font-size:22px;font-weight:760}
+.cc-root .cc-kpi-label{color:var(--koji-ui-muted);font-family:inherit;font-size:10px;letter-spacing:.075em}
+.cc-root .cc-chip{background:#fff;color:#596579;border:1px solid var(--koji-ui-border);border-radius:8px}
+.cc-root .cc-chip.is-active{color:#315b93;background:#edf3fc;border-color:#d4e0f2}
+.cc-root .cc-icon-btn{border-radius:9px;border-color:var(--koji-ui-border)}
+.cc-root .cc-drawer{background:#fff;border-left:1px solid var(--koji-ui-border)}
+.cc-root button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+.cc-root .overflow-x-auto{overscroll-behavior-x:contain;max-width:100%}
+.cc-root :is(.bg-emerald-50,.bg-green-50){color:#176344}
+.cc-root :is(.bg-amber-50,.bg-yellow-50){color:#8a5411}
+.cc-root .bg-red-50{color:#a12b2b}
+.cc-root :is(.bg-sky-50,.bg-blue-50){color:#245b8d}
+@media(max-width:1024px){.cc-root{font-size:13px}.cc-root .cc-topbar{padding-inline:14px}.cc-root :is(.cc-panel,.cc-kpi){min-width:0}}
+@media(max-width:768px){.cc-root{font-size:13px}.cc-root :is(input,select,textarea){min-height:42px;font-size:16px}.cc-root button{min-height:36px}.cc-root .cc-topbar{padding-inline:12px}.cc-root .cc-kpi{min-height:76px;padding:11px}.cc-root .cc-kpi-value{font-size:19px}}
+@media(max-width:480px){.cc-root .cc-kpi-row{gap:8px}.cc-root .cc-kpi{gap:8px}.cc-root .cc-kpi-icon{width:30px;height:30px}.cc-root .cc-kpi-value{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.cc-root *,.cc-root *:before,.cc-root *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

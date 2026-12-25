@@ -1,0 +1,42 @@
+name: KOJI CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'redesign/**'
+  pull_request:
+    branches:
+      - main
+      - 'redesign/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koji-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build

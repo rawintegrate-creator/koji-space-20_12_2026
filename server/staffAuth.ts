@@ -88,7 +88,20 @@ const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 
 function getSessionSecret(): string {
-  return (process.env.STAFF_SESSION_SECRET || '').trim() || EPHEMERAL_SECRET;
+  const configuredSecret = (process.env.STAFF_SESSION_SECRET || '').trim();
+  if (configuredSecret) {
+    if (configuredSecret.length < 32) {
+      throw new Error('STAFF_SESSION_SECRET must contain at least 32 characters.');
+    }
+    return configuredSecret;
+  }
+
+  // Local development remains convenient, but production must use a stable,
+  // externally managed secret so sessions survive restarts and instances.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('STAFF_SESSION_SECRET is required in production.');
+  }
+  return EPHEMERAL_SECRET;
 }
 
 function normalizeEmail(raw: unknown): string {
